@@ -1,11 +1,16 @@
 Model attribution
 
-The 4x model in this repository (4x_nadeshiko_dat2_v1) is a fine-tune of
+The 4x models in this repository (4x_nadeshiko_dat2_v1, 4x_nadeshiko_dat2_v2,
+4x_nadeshiko_dat2_indexed_v1, 4x_nadeshiko_dat2_indexed_v2) are fine-tunes of
 4x_IllustrationJaNai_V3detail_DAT2 by the-database
 (https://openmodeldb.info/models/4x-IllustrationJaNai-V3detail-DAT2),
 licensed under CC BY-NC-SA 4.0
 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
-Changes: fine-tuned on MLTD texture pairs degraded with ASTC compression.
+Changes (v1): fine-tuned on MLTD texture pairs degraded with ASTC compression.
+Changes (v2): fine-tuned on clean high-resolution illustrations degraded with
+ASTC compression and line thickening; the indexed variant is further tuned on
+8-bit palette quantisation.
 
-The 2x model is based on IllustrationJaNai FDAT by the-database,
-under the same license.
+The 2x models (2x_nadeshiko_fdat_v1, 2x_nadeshiko_fdat_v2) are based on
+2x_IllustrationJaNai_V3detail_FDAT_M_unshuffle by the-database, under the same
+license. Changes (v2): distilled from 4x_nadeshiko_dat2_v2.
