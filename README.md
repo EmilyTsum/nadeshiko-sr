@@ -1,6 +1,6 @@
 # nadeshiko-sr
 
-ミリシタのテクスチャ用超解像モデルと推論環境です。
+イラスト・ゲームテクスチャ向けの超解像モデルと推論スクリプトです。
 
 ![preview](preview.png)
 
@@ -12,11 +12,11 @@
 | 4x (8-bit Indexed PNG) | `4x_nadeshiko_dat2_indexed_v2.safetensors` | `895e3a1dc6e97a74e235dd27756a4584a7412dcfa3a7068909d0d7f53dd12371` |
 | 2x | `2x_nadeshiko_fdat_v2.safetensors` | `ef0123c73a4ce820a9e8a8f784c6d6d56da4dea68d217675e70dcd047b08bced` |
 
-- **4x**: 元の絵の質感と色への忠実さを重視した DAT2 です。ゲーム内テクスチャの線が元のイラストより太く出る分を補正して、線を細く復元します。
-- **4x (8-bit Indexed PNG)**: 4x を初期値にした、256色パレット PNG（誤差拡散ディザ付き）専用の派生モデルです。ディザの粒を消し、線の細さと色は 4x と揃えています。
-- **2x**: 4x を先生にして蒸留した FDAT です。4x の出力を Lanczos-3 で 1/2 にした結果に合わせて学習しています。構造は v1 と同じなので、速さは変わりません。
+- **4x（DAT2）**: 元絵の色味・質感の再現と、太りやすい主線の補正を重視したモデルです。
+- **4x Indexed（DAT2）**: 誤差拡散ディザを含む 256 色パレット PNG 向けの派生モデルです。ディザを抑えつつ 4x と同じ傾向に揃えています。
+- **2x（FDAT）**: 4x モデルから蒸留した軽量な 2 倍モデルです。
 
-どのモデルも FP32 で推論してください（DAT は FP16 だと値があふれることがあります）。v1 のモデルは [Releases](https://github.com/EmilyTsum/nadeshiko-sr/releases) に残っています。
+※ 推論には FP32 を使用してください（DAT2 は FP16 で数値オーバーフローを起こす場合があります）。旧バージョンは [Releases](https://github.com/EmilyTsum/nadeshiko-sr/releases) にあります。
 
 ## セットアップ
 
@@ -25,8 +25,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 mkdir -p ./models
-# モデルは Releases からダウンロードして ./models に配置
-# https://github.com/EmilyTsum/nadeshiko-sr/releases
+
+# Releases からモデルをダウンロード
 curl -L -o ./models/4x_nadeshiko_dat2_v2.safetensors https://github.com/EmilyTsum/nadeshiko-sr/releases/download/v2.0.0/4x_nadeshiko_dat2_v2.safetensors
 curl -L -o ./models/4x_nadeshiko_dat2_indexed_v2.safetensors https://github.com/EmilyTsum/nadeshiko-sr/releases/download/v2.0.0/4x_nadeshiko_dat2_indexed_v2.safetensors
 curl -L -o ./models/2x_nadeshiko_fdat_v2.safetensors https://github.com/EmilyTsum/nadeshiko-sr/releases/download/v2.0.0/2x_nadeshiko_fdat_v2.safetensors
