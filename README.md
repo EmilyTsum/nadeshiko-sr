@@ -7,13 +7,13 @@
 ## モデル
 
 - `4x_nadeshiko_dat2_v2.safetensors`
-  色や質感を保ちつつ主線を少し細くする 4x DAT2
+  主線を少し細くする 4x DAT2（色や質感は元のまま）
 - `4x_nadeshiko_dat2_indexed_v2.safetensors`
-  8-bit パレット PNG 向けのディザ除去版
+  8-bit Indexed PNG 向けのディザ除去版
 - `2x_nadeshiko_fdat_v2.safetensors`
   4x から蒸留した 2x FDAT
 
-DAT2 は FP16 でオーバーフローすることがあるので FP32 推奨
+付属の `infer.py` 以外のツールで DAT2 を動かすときは、FP16 だとオーバーフローすることがあるので FP32 を使ってください。
 
 ## 使い方
 
@@ -21,9 +21,15 @@ DAT2 は FP16 でオーバーフローすることがあるので FP32 推奨
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
 
+```bash
 python3 infer.py \
   --model ./models/4x_nadeshiko_dat2_v2.safetensors \
   --input input.png \
   --output output.png
 ```
+
+## ライセンス
+
+CC BY-NC-SA 4.0（[LICENSE](LICENSE) / [NOTICE](NOTICE)）
