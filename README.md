@@ -7,9 +7,9 @@
 ## モデル
 
 - `4x_nadeshiko_dat2_v2.safetensors`
-  4x DAT2。色や質感を保ちつつ主線を少し細くする方向
+  色や質感を保ちつつ主線を少し細くする 4x DAT2
 - `4x_nadeshiko_dat2_indexed_v2.safetensors`
-  8-bit パレット PNG 向け。ディザ除去
+  8-bit パレット PNG 向けのディザ除去版
 - `2x_nadeshiko_fdat_v2.safetensors`
   4x から蒸留した 2x FDAT
 
